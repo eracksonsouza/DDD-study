@@ -1,11 +1,14 @@
-import { randomUUID } from 'node:crypto';
+import { Entity } from './entity.js';
 
-export class Student {
-  public id: string;
-  public name: string;
+interface StudentProps {
+  name: string;
+}
 
-  constructor(name: string, id?: string) {
-    this.name = name;
-    this.id = id ?? randomUUID();
+export class Student extends Entity<StudentProps> {
+  get name(): string {
+    return this.props.name;
+  }
+  constructor(props: StudentProps, id?: string) {
+    super(props, id);
   }
 }

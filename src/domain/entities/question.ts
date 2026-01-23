@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { Entity } from "./entity.js";
 
 interface QuestionProps {
   title: string;
@@ -6,17 +6,18 @@ interface QuestionProps {
   authorId: string;
 }
 
-export class Question {
-  public id: string;
-  public title: string;
-  public content: string;
-  public authorId: string; //mapeando o autor da pergunta
+export class Question extends Entity<QuestionProps> {
+  get title(): string {
+    return this.props.title;
+  }
+  get content(): string {
+    return this.props.content;
+  }
+  get authorId(): string {
+    return this.props.authorId;
+  }
 
   constructor(props: QuestionProps, id?: string) {
-    this.title = props.title;
-    this.content = props.content;
-    this.authorId = props.authorId;
-
-    this.id = id ?? randomUUID();
+    super(props, id);
   }
 }
